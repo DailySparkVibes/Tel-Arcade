@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEL Arcade | Telcoin Network</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">T</span>
+      TEL ARCADE
+    </a>
+    <span class="network-pill"><i></i>TELCOIN NETWORK</span>
+<button id="connect-wallet" class="primary-btn" type="button">
+  CONNECT WALLET
+</button>
+<p id="wallet-status" style="font-size:12px;color:#46e6be;margin-top:8px">
+  Wallet not connected
+</p>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">TELCOIN NETWORK PROJECT</div>
+      <h1>INSERT COIN.<br>PLAY.<br><span>COMPETE.</span></h1>
+      <p>A community arcade concept built for the Telcoin ecosystem.</p>
+      <a class="primary-btn" href="#games">EXPLORE GAMES ↘</a>
+      <div class="hero-orbit"></div>
+      <div class="hero-orbit orbit-two"></div>
+      <div class="hero-chip">TEL<br><b>ARCADE</b></div>
+    </section>
+<section class="section" id="player">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">YOUR ARCADE IDENTITY</div>
+      <h2>PLAYER PROFILE</h2>
+    </div>
+    <span class="coming-soon">WALLET POWERED</span>
+  </div>
+
+  <div class="game-card" style="padding:25px">
+    <label for="player-username" class="eyebrow">CHOOSE YOUR USERNAME</label>
+    <input
+      id="player-username"
+      type="text"
+      maxlength="16"
+      placeholder="Enter 3–16 characters"
+      style="display:block;width:100%;max-width:400px;padding:14px;margin:12px 0 18px;background:#101820;color:white;border:1px solid #46e6be;border-radius:6px"
+    >
+    <button id="register-player" class="primary-btn" type="button">
+      VERIFY & REGISTER PLAYER
+    </button>
+    <p id="player-status" class="status-note" style="margin-top:16px">
+      Connect your MetaMask wallet to create your player identity.
+    </p>
+  </div>
+</section>
+    <section class="section" id="games">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">THE GAME ROOM</div>
+          <h2>CHOOSE YOUR GAME</h2>
+        </div>
+        <span class="coming-soon">STARTER BUILD</span>
+      </div>
+
+      <article class="game-card">
+        <div class="game-art">
+          <div class="pixel-alien">✦</div>
+          <span>01 / ARCADE CLASSIC</span>
+        </div>
+        <div class="game-info">
+          <div>
+            <h3>TEL INVADERS</h3>
+            <p>Defend the galaxy. Chase the high score.</p>
+          </div>
+          <a class="play-btn" href="/tel-invaders.html">PLAY NOW <span>→</span></a>
+        </div>
+      </article>
+
+      <div class="status-panel">
+        <div>
+          <span class="status-dot"></span>
+          <strong>ARCADE SERVER</strong>
+          <small id="server-status">Checking connection…</small>
+        </div>
+        <div class="status-note">
+          Wallets, leaderboards, achievements and on-chain features will be added in later build stages.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="network">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">POWERED BY OPRAIL</div>
+          <h2>LIVE NETWORK ACTIVITY</h2>
+        </div>
+        <span class="network-pill"><i></i>ADIRI TESTNET</span>
+      </div>
+
+      <div class="game-card" style="padding:25px">
+        <div class="eyebrow">LATEST BLOCK</div>
+        <h2 id="block-number" style="font-size:48px;color:var(--mint);margin:12px 0">Loading...</h2>
+        <div class="status-note" id="block-time">Connecting to Telcoin network...</div>
+        <div style="margin-top:25px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px">
+          <div>
+            <div class="eyebrow">TRANSACTIONS</div>
+            <h3 id="tx-count">—</h3>
+          </div>
+          <div>
+            <div class="eyebrow">GAS USED</div>
+            <h3 id="gas-used">—</h3>
+          </div>
+          <div>
+            <div class="eyebrow">NETWORK</div>
+            <h3>ADIRI</h3>
+          </div>
+        </div>
+        <div class="status-note" style="margin-top:20px;overflow-wrap:anywhere">
+          BLOCK HASH<br><span id="block-hash">Waiting for network data...</span>
+        </div>
+        <p class="status-note" id="network-status" style="margin-top:20px">Checking network connection...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>TEL ARCADE</span>
+    <span>COMMUNITY • COMPETITION • ON-CHAIN POSSIBILITIES</span>
+  </footer>
+
+  <script>
+    async function loadNetwork() {
+      try {
+        const statusResponse = await fetch("/api/status");
+        const status = await statusResponse.json();
+        document.getElementById("server-status").textContent =
+          status.status === "online" ? "Online — server connected" : "Unavailable";
+
+        const response = await fetch("/api/oprail/latest-block");
+        const result = await response.json();
+
+        if (!response.ok || !result.ok) {
+          throw new Error("Network data unavailable");
+        }
+
+        const block = result.block;
+        document.getElementById("block-number").textContent =
+          Number(block.number).toLocaleString();
+        document.getElementById("block-time").textContent =
+          "Last block: " + new Date(block.timestamp).toLocaleString();
+        document.getElementById("tx-count").textContent =
+          block.transactionCount;
+        document.getElementById("gas-used").textContent =
+          Number(block.gasUsed).toLocaleString();
+        document.getElementById("block-hash").textContent =
+          block.hash;
+        document.getElementById("network-status").textContent =
+          "Connected — live data received from OpRail.";
+      } catch (error) {
+        document.getElementById("network-status").textContent =
+          "Network connection unavailable. Retrying shortly...";
+      }
+    }
+
+    loadNetwork();
+    setInterval(loadNetwork, 15000);
+const connectWalletBtn = document.getElementById("connect-wallet");
+const walletStatusEl = document.getElementById("wallet-status");
+const ADIRI_CHAIN_ID = "0x7e1"; // Telcoin Adiri, chain ID 2017
+
+function shortAddress(address) {
+  return `${address.slice(0, 6)}...${address.slice(-4)}`;
+}
+
+async function connectWallet() {
+  if (!window.ethereum) {
+    walletStatusEl.textContent =
+      "MetaMask not detected. Open TEL Arcade in a browser with MetaMask enabled.";
+    return;
+  }
+
+  try {
+    const accounts = await window.ethereum.request({
+      method: "eth_requestAccounts"
+    });
+
+    if (!accounts.length) {
+      walletStatusEl.textContent = "No wallet account selected.";
+      return;
+    }
+
+    const chainId = await window.ethereum.request({
+      method: "eth_chainId"
+    });
+
+    const address = accounts[0];
+
+    if (chainId.toLowerCase() !== ADIRI_CHAIN_ID) {
+      walletStatusEl.textContent =
+        `Wallet ${shortAddress(address)} connected, but switch MetaMask to Telcoin Adiri (Chain ID 2017).`;
+      return;
+    }
+
+    walletStatusEl.textContent =
+      `Connected: ${shortAddress(address)} • Telcoin Adiri`;
+    connectWalletBtn.textContent = "WALLET CONNECTED";
+
+  } catch (error) {
+    walletStatusEl.textContent =
+      error.code === 4001
+        ? "Connection request rejected."
+        : "Could not connect wallet.";
+  }
+}
+const registerPlayerBtn = document.getElementById("register-player");
+const playerUsernameInput = document.getElementById("player-username");
+const playerStatusEl = document.getElementById("player-status");
+
+async function registerPlayer() {
+  const username = playerUsernameInput.value.trim();
+
+  if (!/^[a-zA-Z0-9_-]{3,16}$/.test(username)) {
+    playerStatusEl.textContent =
+      "Username must be 3–16 characters using letters, numbers, _ or -.";
+    return;
+  }
+
+  if (!window.ethereum) {
+    playerStatusEl.textContent = "MetaMask not detected.";
+    return;
+  }
+
+  try {
+    const accounts = await window.ethereum.request({
+      method: "eth_requestAccounts"
+    });
+
+    if (!accounts.length) {
+      playerStatusEl.textContent = "Connect your wallet first.";
+      return;
+    }
+
+    const address = accounts[0];
+    const chainId = await window.ethereum.request({
+      method: "eth_chainId"
+    });
+
+    if (chainId.toLowerCase() !== ADIRI_CHAIN_ID) {
+      playerStatusEl.textContent =
+        "Please switch MetaMask to Telcoin Adiri.";
+      return;
+    }
+
+    playerStatusEl.textContent = "Requesting verification message...";
+
+    const challengeResponse = await fetch("/api/wallet/challenge", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ address })
+    });
+
+    const challenge = await challengeResponse.json();
+
+    if (!challengeResponse.ok || !challenge.ok) {
+      throw new Error(challenge.message || "Could not create verification message.");
+    }
+
+    playerStatusEl.textContent = "Please approve the signature request in MetaMask.";
+
+    const signature = await window.ethereum.request({
+      method: "personal_sign",
+      params: [challenge.message, address]
+    });
+
+    playerStatusEl.textContent = "Verifying wallet ownership...";
+
+    const verifyResponse = await fetch("/api/wallet/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ address, signature })
+    });
+
+    const verification = await verifyResponse.json();
+
+if (!verifyResponse.ok || !verification.verified) {
+  throw new Error(verification.message || "Wallet verification failed.");
+}
+
+playerStatusEl.textContent = "Wallet verified! Saving player profile...";
+
+const registerResponse = await fetch("/api/players/register", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ username, address })
+});
+
+const registration = await registerResponse.json();
+
+if (!registerResponse.ok || !registration.ok) {
+  throw new Error(registration.message || "Player registration failed.");
+}
+
+playerStatusEl.textContent =
+  `PLAYER REGISTERED! ${username} • ${shortAddress(address)}`;
+
+registerPlayerBtn.textContent = "PLAYER REGISTERED";
+
+    registerPlayerBtn.textContent = "WALLET VERIFIED";
+
+  } catch (error) {
+    playerStatusEl.textContent =
+      error.code === 4001
+        ? "Signature request rejected in MetaMask."
+        : error.message || "Registration failed.";
+  }
+}
+
+registerPlayerBtn.addEventListener("click", registerPlayer);
+connectWalletBtn.addEventListener("click", connectWallet);
+
+if (window.ethereum) {
+  window.ethereum.on("accountsChanged", accounts => {
+    if (!accounts.length) {
+      walletStatusEl.textContent = "Wallet disconnected.";
+    } else {
+      walletStatusEl.textContent =
+        `Account changed: ${shortAddress(accounts[0])}`;
+    }
+    connectWalletBtn.textContent = "CONNECT WALLET";
+  });
+
+  window.ethereum.on("chainChanged", chainId => {
+    walletStatusEl.textContent =
+      chainId.toLowerCase() === ADIRI_CHAIN_ID
+        ? "Telcoin Adiri selected. Connect your wallet."
+        : "Please switch MetaMask to Telcoin Adiri (Chain ID 2017).";
+    connectWalletBtn.textContent = "CONNECT WALLET";
+  });
+}
+  </script>
+</body>
+</html>

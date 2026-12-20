@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEL Invaders | TEL Arcade</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="game-page">
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">T</span> TEL ARCADE</a>
+    <a class="back-link" href="/">← BACK TO ARCADE</a>
+  </header>
+
+  <main class="game-wrap">
+    <div class="eyebrow">ARCADE CLASSIC / 001</div>
+    <h1 class="game-title">TEL <span>INVADERS</span></h1>
+
+    <section class="game-card" style="padding:20px;margin-bottom:20px">
+      <label for="player-name">PLAYER USERNAME</label>
+      <input
+        id="player-name"
+        type="text"
+        minlength="3"
+        maxlength="16"
+        pattern="[a-zA-Z0-9_-]{3,16}"
+        placeholder="Enter 3–16 characters"
+        autocomplete="nickname"
+        style="display:block;width:100%;max-width:350px;padding:12px;margin-top:8px"
+      >
+      <p class="status-note">Letters, numbers, underscores and hyphens only.</p>
+      <p id="score-message" class="status-note">Enter a username before starting.</p>
+    </section>
+
+    <div class="game-hud">
+      <span>SCORE <b id="score">0000</b></span>
+      <span>SHIPS <b id="lives">3</b></span>
+      <span>MOVE: ← → / A D • FIRE: SPACE</span>
+    </div>
+
+    <canvas id="game" width="800" height="500" aria-label="TEL Invaders game"></canvas>
+
+    <div class="game-controls">
+      <button id="start">START GAME</button>
+      <button id="left">◀ LEFT</button>
+      <button id="fire">FIRE</button>
+      <button id="right">RIGHT ▶</button>
+    </div>
+
+    <p class="game-help">Use your keyboard or touch controls. Scores are saved to the TEL Arcade leaderboard.</p>
+
+    <section class="game-card" style="padding:24px;margin-top:30px">
+      <div class="eyebrow">GLOBAL RANKINGS</div>
+      <h2 style="margin:10px 0 20px">TOP 10 PLAYERS</h2>
+      <div id="leaderboard-list" class="status-note">Loading leaderboard...</div>
+    </section>
+  </main>
+
+  <script src="/game.js"></script>
+</body>
+</html>

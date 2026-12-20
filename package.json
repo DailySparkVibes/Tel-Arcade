@@ -1,0 +1,17 @@
+{
+  "name": "tel-arcade",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A mobile-friendly TEL Arcade starter with a private server-side OpRail integration point.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "acorn": "^8.19.2",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.18.0",
+    "express": "^4.21.2"
+  }
+}
