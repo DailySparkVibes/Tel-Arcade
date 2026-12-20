@@ -668,9 +668,16 @@ if (edgeHit) {
 
     e.direction = -(e.direction || 1);
     e.y += 13;
+
+    if (e.x < 5) {
+      e.x = 5;
+    }
+
+    if (e.x + e.w > W - 5) {
+      e.x = W - e.w - 5;
+    }
   }
 }
-
   if (alive.length && now - lastEnemyShot > Math.max(300, 1000 - wave * 45)) {
     const shooter = alive[Math.floor(Math.random() * alive.length)];
 
