@@ -730,6 +730,20 @@ if (edgeHit) {
   shots = shots.filter(s => s.y > -20 && s.x > -20 && s.x < W + 20);
   enemyShots = enemyShots.filter(s => s.y < H + 20);
 
+  if (boss) {
+    for (const s of shots) {
+      if (
+        s.x < boss.x + boss.w &&
+        s.x + 4 > boss.x &&
+        s.y < boss.y + boss.h &&
+        s.y + 13 > boss.y
+      ) {
+        boss.hp--;
+        s.y = -30;
+      }
+    }
+  }
+
   for (const s of shots) {
     for (const e of enemies) {
       if (
